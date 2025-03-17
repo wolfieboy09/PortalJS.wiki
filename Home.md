@@ -21,6 +21,9 @@ PortalEvents.register(event => {
     // Light the portal with a fluid
     .lightWithFluid("minecraft:lava")
 
+    // Called server side. This is called on a random tick.
+    .onRandomTick(context => {...})
+
     // (Optional) Custom ignition source by the namespace and path (as in mod_id:some_source)
     .customIgnitionSource("mod:source")
 
