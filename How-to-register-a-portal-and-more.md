@@ -58,7 +58,6 @@ Three things are needed: A SoundEvent, sound pitch, and sound volume
 
 ## After Teleportation
 Same thing as above, but this is played after teleported
-```
+```js
 .afterTeleportationAmbienceSound("your sound event here", 1, 1)
-```
 ```
