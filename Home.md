@@ -68,25 +68,25 @@ PortalEvents.register(event => {
 	// This can be null is a player did not ignite the portal
     	context.player()
 	
-	// The level the portal is being ignited in
-	context.level()
+		// The level the portal is being ignited in
+		context.level()
 
-	// Position of where ignition is
-	context.portalPos()
+		// Position of where ignition is
+		context.portalPos()
 
-	// Position of the frame block that triggered ignition
-	context.framePos()
+		// Position of the frame block that triggered ignition
+		context.framePos()
 	
-	// How the portal is being ignited
-	context.ignitionSource()
+		// How the portal is being ignited
+		context.ignitionSource()
 
-	return true // Allow the portal to be ignited, or return false to prevent it
+		return true // Allow the portal to be ignited, or return false to prevent it
     })
 
 
-    // Called after a portal is ignited
+    	// Called after a portal is ignited
     .afterIgnite(context => {
-	// Same context as beforeIgnite, but does not need anything returned
+		// Same context as beforeIgnite, but does not need anything returned
     })
 })
 ```
