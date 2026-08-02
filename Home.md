@@ -21,9 +21,6 @@ PortalEvents.register(event => {
     // Light the portal with a fluid
     .lightWithFluid("minecraft:lava")
 
-    // Called server side. This is called on a random tick.
-    .onRandomTick(context => {...})
-
     // (Optional) Custom ignition source by the namespace and path (as in mod_id:some_source)
     .customIgnitionSource("mod:source")
 
@@ -50,18 +47,46 @@ PortalEvents.register(event => {
     // (Optional) Event handling before/after the entity gets teleported
     .beforeTeleportation(entity => {
       // Example logic: cancel for non-player entities
-      return entity instanceof Player ? ShouldTP.CONTINUE : ShouldTP.CANCEL;
+      return entity instanceof Player ? ShouldTP.CONTINUE : ShouldTP.CANCEL
     })
     .afterTeleportation(entity => {
        // Example logic for after teleportation
        console.log("Teleported: " + entity.getName().getString())
     })
 
-    // (optional) Create a sound from sound event data to play to the player before/after teleportation
+    // (Optional) Create a sound from sound event data to play to the player before/after teleportation
     // Example: play the ALLAY_THROW sound at pitch 1 and volume 1
     .inPortalAmbienceSound(SoundEvents.ALLAY_THROW, 1, 1)
 
-    // Example: play the ALLAY_DEATG sound at pitch 1 and volume 1
+    // Example: play the ALLAY_DEATH sound at pitch 1 and volume 1
     .afterTeleportationAmbienceSound(SoundEvents.ALLAY_DEATH, 1, 1)
+
+    // (Optional) Called before a portal is ignited
+    // If used, requires a return of true or false
+    .beforeIgnite(context => {
+  	// If a portal is ignited from a player, you can get the player.
+	// This can be null is a player did not ignite the portal
+    	context.player()
+	
+	// The level the portal is being ignited in
+	context.level()
+
+	// Position of where ignition is
+	context.portalPos()
+
+	// Position of the frame block that triggered ignition
+	context.framePos()
+	
+	// How the portal is being ignited
+	context.ignitionSource()
+
+	return true // Allow the portal to be ignited, or return false to prevent it
+    })
+
+
+    // Called after a portal is ignited
+    .afterIgnite(context => {
+	// Same context as beforeIgnite, but does not need anything returned
+    })
 })
 ```
